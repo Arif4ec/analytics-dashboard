@@ -1,0 +1,182 @@
+<!-- SIMPAN SEBAGAI: index.html -->
+<!-- LANGSUNG DOUBLE CLICK FILE INI → LANGSUNG JALAN -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analytics Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+}
+
+.container{
+    padding:20px;
+}
+
+.title{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h2{
+    margin:0;
+    font-size:18px;
+    color:#94a3b8;
+}
+
+.card p{
+    font-size:28px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.charts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+    gap:20px;
+}
+
+.chart-box{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+}
+
+footer{
+    text-align:center;
+    margin-top:40px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+📊 Interactive Analytics Dashboard
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h2>Total Revenue</h2>
+<p>$120,000</p>
+</div>
+
+<div class="card">
+<h2>Total Users</h2>
+<p>8,450</p>
+</div>
+
+<div class="card">
+<h2>Conversion Rate</h2>
+<p>76%</p>
+</div>
+
+<div class="card">
+<h2>Growth</h2>
+<p>+24%</p>
+</div>
+
+</div>
+
+<div class="charts">
+
+<div class="chart-box">
+<canvas id="barChart"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="pieChart"></canvas>
+</div>
+
+<div class="chart-box">
+<canvas id="lineChart"></canvas>
+</div>
+
+</div>
+
+<footer>
+Created by IT Portfolio Project
+</footer>
+
+</div>
+
+<script>
+
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+            label: 'Sales',
+            data: [12,19,8,15,22,30],
+            backgroundColor: '#3b82f6'
+        }]
+    }
+});
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'pie',
+    data: {
+        labels: ['Desktop','Mobile','Tablet'],
+        datasets: [{
+            data: [55,35,10],
+            backgroundColor: [
+                '#3b82f6',
+                '#22c55e',
+                '#f59e0b'
+            ]
+        }]
+    }
+});
+
+new Chart(document.getElementById('lineChart'), {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat'],
+        datasets: [{
+            label: 'Visitors',
+            data: [120,190,170,220,300,280],
+            borderColor: '#22c55e',
+            fill:false,
+            tension:0.4
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
